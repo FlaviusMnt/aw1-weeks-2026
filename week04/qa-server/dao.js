@@ -1,7 +1,12 @@
+/* file che ci permette di accedere al database */
+
+
 /* Data Access Object (DAO) per accedere alle Q&A */
 /* Versione iniziale dall'esercizio di settimana 03 */
 
+//QUESTO SENZA PARENTESI GRAFFE è UN IMPORT DI DEFAULT DEL INTERO OGGETTO 
 import sqlite from "sqlite3";
+// QUI IMPORTIAMO QUESTION E ANSWER , MA NEL MODELLO QAMODELS GLI ABBIAMO EXPORTATI **
 import {Question, Answer} from "./QAModels.js";
 
 const db = new sqlite.Database("questions.sqlite", (err) => {
@@ -10,18 +15,25 @@ const db = new sqlite.Database("questions.sqlite", (err) => {
 
 /** DOMANDE **/
 
+
+// ALTRO MODO DI ESPORTARE
 // recuperare tutte le Question
 export const listQuestions = () => {
-  return new Promise((resolve, reject) => {
+  // write something clever
+  return new Promise((resolve,reject) => {
     const sql = "SELECT question.*, user.email FROM question JOIN user ON question.authorId = user.id";
-    db.all(sql, [], (err, rows) => {
+    db.all(sql, (err, rows) => {
       if(err)
         reject(err);
       else {
-        const questions = rows.map((q) => new Question(q.id, q.text, q.email, q.authorId, q.date));
+        //GUARDA BENE COSA FA QUI, SOPRATTTUTTO COME USA LA FUNZION .MAP PER VELOCIZZAARE E RENDERE UNA LISTA TUTTO SUBITO
+
+        const questions = rows.map((q) => new Question(q.id, q.text, q.email, q.authorId, q.date)); 
         resolve(questions);
       }
+        
     });
+
   });
 }
 
@@ -35,7 +47,8 @@ export const getQuestion = (id) => {
       else if(row !== undefined)
         resolve(new Question(row.id, row.text, row.email, row.authorId, row.date));
       else
-        resolve({"error": "Question not available, check the id."});
+        //LHO TRASFORMATO IN UN JSON
+        resolve({"error":"Question not available, check the id."});
     });
   });
 }

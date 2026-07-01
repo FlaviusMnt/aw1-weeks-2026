@@ -1,102 +1,60 @@
 # `qa-server`
 
+QUALI SONO LE COLLEZIONI CHE ANDREMO A MANIPOLARE?? -> ANSWERS E QUESTIONS
+QUAL è L'IDENTIFICATORE DELLE DOMANDE E RISPOSTE ? UN NUMERO(ID)
+
+
 The `qa-server` is the server-side app companion for HeapOverrun. It presents some APIs to perform some CRUD operations on questions and their answers.
 
 ## APIs
 Hereafter, we report the designed HTTP APIs, also implemented in the project.
 
-### Summary
-- list the questions GET /questions
-- get a single question GET /questions/<id>
-- list the answers GET /answers
-- add a new answer POST /answers
-- update an existing answer PUT /answers/<id>
-- vote for an answer POST /answers/<id>/vote
+QUALI API FACCIAMO ?
 
-### __List the questions__
+-TUTTE LE RISPOSTE/DOMANDE DI UN CERTO UTENTE( /questions?user=<utente>)
 
-URL: `/api/questions`
+-AGGIUNGERE UNA DOMANDA (POST QUESTIONS)
+-ELIMINARE UNA DOMANDA (DELETE /ID)
+-OTTENERE TUTTE LE DOMANDE (GET ANSWERS)
+-AGGIORNARE UNA DOMANDA (PUT A QUESTIONS/ID)
 
-HTTP Method: GET
+-AGGIUNGERE UNA RISPOSTA 
+-ELIMINARE UNA RISPOSTA (DELETE ANSWERS/ID)
+-AGGIORNARE UNA RISPOSTA (PUT ANSWERS/ID)
+-VOTARE UNA RISPOSTA (tipo PETCH) oppure, partiamo dalla URL POST /answers/<id>/
+prendo il concetto di relazione azione(posso fare una post e una put aggiorna)
+(QUI A NOI NON FREGA NINETE CHE CI SIA UN DATABSE SOPRATTTUTTO ALL'API NON INTERESSA NULLA)
+(NON C'è UNA CORRISPONDENA COL DATABASE, PERCHE SONON DUE LIVELLI DIVERSI)
 
-Description: Retrieve all the questions.
 
-Response: `200 OK` (success) or `500 Internal Server Error` (failure). In case of success, returns an array of questions in JSON format (see below); otherwise, an error message.
+*RIASSUNTO*
 
-Response body:
-```
-[
-  {
-    "id": 1,
-    "text": "Is JavaScript better than Python?",
-    "author": {
-      "email": "luigi.derussis@polito.it",
-      "id": 1
-    },
-    "date": "2026-02-26"
-  },
-  ...
-]
-```
+-AGGIUNGERE UNA DOMANDA POST /quesstions
+-OTTENERE TUTTE LE DOMANDE GET /questions
+-OTTENERE UNA SINGOLA DOMANDA GET /questions/<id>
+-OTTENERE TUTTE LE RISPOSTE GET /answers
+-AGGIUNGERE UNA RISPOSTA POST /answers
+-AGGIORNARE UNA RISPOSTA PUT /answers/<id>
+-VOTARE UNA RISPOSTA POST /answers/<id>/vote    
 
-### __Get a single question__
 
-URL: `/api/questions/<id>`
 
-HTTP Method: GET
+### __Title__
 
-Description: Retrieve the question identified by <id>.
+URL: `/`
 
-Response: `200 OK` (success), `404 Not Found` (failure, if id doesn't exist) or `500 Internal Server Error` (failure). In case of success, returns a question in JSON format (see below); otherwise, an error message.
+HTTP Method: Pick one.
 
-Response body:
-```
-{
-  "id": 1,
-  "text": "Is JavaScript better than Python?",
-  "author": {
-    "email": "luigi.derussis@polito.it",
-    "id": 1
-  },
-  "date": "2026-02-26"
-}
-```
-
-### __Update an answer__
-
-URL: `/api/answer/<id>`
-
-HTTP Method: PUT
-
-Description: Update the answer identified by <id>.
+Description: What I do.
 
 Request body:
 ```
-{
-  "text": "Maybe!",
-  "author": {
-    "email": "luigi.derussis@polito.it",
-    "id": 1
-  },
-  "date": "2026-03-16"
-}
+A short example, if any
 ```
 
-Response: `200 OK` (success), `404 Not Found` (failure, if id doesn't exist) or `500 Internal Server Error` (failure). If the request body isn't valid, `422 Unprocessable Entity` (validation error).
+Response: How I reply.
 
-### __Vote for an answer__
-
-URL: `/api/answer/<id>/vote`
-
-HTTP Method: POST
-
-Description: Upvote (+1) or downvote (-1) the answer identified by <id>.
-
-Request body:
+Response body:
 ```
-{
-  "vote": "up"
-}
+A short example, if any
 ```
-
-Response: `204 No content` (success), `404 Not Found` (failure, if id doesn't exist) or `500 Internal Server Error` (failure). If the request body isn't valid, `422 Unprocessable Entity` (validation error).
